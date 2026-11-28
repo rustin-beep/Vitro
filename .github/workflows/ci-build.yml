@@ -19,6 +19,8 @@ jobs:
       # ⇒ 同一结果），跨 CI 运行复用可把 Shadow 从分钟级降到秒级。
       # key 含 clang 版本 —— 版本一变缓存自动失效，这就是"防版本漂移"的第一道闸；
       # 第二道闸是夜间 schedule 的 --refresh-clang 全量重算。
+      # （schedule 轮已关停 2026-11-28——终结态警戒红无人修，见 ci.yml on 注释；
+      # key 换血闸仍在，clang 版本漂移时缓存自动失效全量重算。）
       - name: Install MoonBit toolchain (differential anchors)
         uses: ./.github/actions/setup-moonbit
 

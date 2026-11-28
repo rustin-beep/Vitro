@@ -264,7 +264,7 @@ fn compute_type_size_impl(
       if visiting.contains(key) {
         return 0 // 循环包含：防无限递归（真诊断在 typeck E3072）
       }
-      ignore(visiting.add(key))
+      ignore(visiting.insert(key))
       let size = match struct_defs.get(name) {
         Some(fields) => {
           let mut sum = 0
@@ -291,7 +291,7 @@ fn compute_type_size_impl(
       if visiting.contains(key) {
         return 0
       }
-      ignore(visiting.add(key))
+      ignore(visiting.insert(key))
       let size = match union_defs.get(name) {
         Some(fields) => {
           let mut mx = 0

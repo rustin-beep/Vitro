@@ -146,7 +146,8 @@ jobs:
       # PR 轮 spot 抽样 --sample 60 --step-budget 20000（大语料步数预算封顶
       # 换墙钟——19 个跑到 10 万步上限的语料 stride 命中时单例 300s 量级，
       # 截断流仍是合法检查面）；夜间 schedule 轮全量无预算 + --audit-known
-      # 白名单僵尸审计。超时两轮预算（挂起复现率 ~0.2%/spawn 复跑即解，
+      # 白名单僵尸审计（schedule 轮已关停 2026-11-28，见 ci.yml on 注释；
+      # 分支保留待恢复）。超时两轮预算（挂起复现率 ~0.2%/spawn 复跑即解，
       # 两轮尽单列 timeout 不计红——预算问题与防线违例分账）。白名单
       # known_violations.json 三态 + count 恶化检测（RED/EXPECTED_RED/ZOMBIE）。
       # js 臂壳现场构建（ensureFresh 只兜陈旧不兜缺失）。

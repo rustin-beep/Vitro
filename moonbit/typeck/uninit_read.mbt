@@ -73,10 +73,10 @@ fn TypeChecker::check_uninitialized_reads(
     error_lines: Set([]),
   }
   for p in param_names {
-    st.warned.add(p)
+    st.warned.insert(p)
   }
   for e in self.errors {
-    st.error_lines.add(e.line)
+    st.error_lines.insert(e.line)
   }
   // PR #519 审阅 P3：pass 挂在函数尾，逐条 report 会令 W3099 全部落到
   // 定型期警告（如 W3053）之后——非源序。先收后按 (line, column) 插回
@@ -279,7 +279,7 @@ fn TypeChecker::uninit_walk_expr(
   match e {
     Identifier(name, loc, _) =>
       if st.pending.contains(name) && !st.warned.contains(name) {
-        st.warned.add(name)
+        st.warned.insert(name)
         ignore(st.pending.remove(name))
         self.report_warning(
           "读取了未初始化的局部变量 '\{name}'——本行读到的是初始值 0（Vitro 的教学零初始化），忘初始化可能是笔误；先赋值再使用，或用 scanf/取址方式写入",

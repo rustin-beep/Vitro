@@ -18,7 +18,7 @@ test "catalog_keys_match_suggestion_map" {
   // 反向：43 名单每键都在 catalog
   let fams : Set[String] = Set([])
   for e in algo_catalog {
-    fams.add(e.family)
+    fams.insert(e.family)
   }
   for k in @assets.known_suggestion_keys {
     if !fams.contains(k) {
@@ -34,7 +34,7 @@ test "catalog_keys_match_suggestion_map" {
 test "catalog_groups_cover_all_entries" {
   let gids : Set[String] = Set([])
   for g in algo_groups {
-    gids.add(g.0)
+    gids.insert(g.0)
   }
   let mut ok = true
   for e in algo_catalog {
@@ -56,7 +56,7 @@ test "catalog_families_unique" {
       ok = false
       println("family 重复：\{e.family}")
     }
-    seen.add(e.family)
+    seen.insert(e.family)
   }
   inspect(ok, content="true")
 }

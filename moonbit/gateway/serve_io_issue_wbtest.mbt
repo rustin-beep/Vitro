@@ -106,7 +106,7 @@ test "issue86_step_session_feed_frames_continuous" {
   // 去重后 0..max 连续（无断档无越界跳号）
   let seen : Set[Int32] = Set([])
   for v in idxs {
-    seen.add(v)
+    seen.insert(v)
   }
   let mut gap = -1
   for k = 0; k <= mx; k = k + 1 {

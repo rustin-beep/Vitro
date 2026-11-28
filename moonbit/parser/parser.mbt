@@ -299,7 +299,7 @@ fn Parser::with_mode(
   // 预定义 FILE 类型（stdio.h 中的不透明结构体指针）
   typedef_names.set("FILE", @ast.Type::void_type())
   let builtin_typedefs : Set[String] = Set([])
-  builtin_typedefs.add("FILE")
+  builtin_typedefs.insert("FILE")
   // 预注册 C++ 内置容器类型名
   if is_cpp_mode {
     register_cpp_builtin_types(typedef_names, template_names)

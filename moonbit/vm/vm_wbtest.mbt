@@ -38,8 +38,8 @@ test "snapshot_restore_roundtrip_all_state" {
     extra2: 0,
     context: "compare",
   })
-  vm.breakpoints.add(5)
-  vm.breakpoints.add(2)
+  vm.breakpoints.insert(5)
+  vm.breakpoints.insert(2)
   vm.ensure_heat(3)
   vm.heatmap[3] = 17UL
   vm.snapshot_vars.set("i", 4UL)
@@ -80,7 +80,7 @@ test "snapshot_restore_roundtrip_all_state" {
   // 「重设现役 {9}」（旧锚 clear 后 restore 回填快照集 {2,5} 恰固化了
   // 「restore 覆写断点」的病行为——越窗 seek 回退把用户断点静默清空）
   vm.breakpoints.clear()
-  vm.breakpoints.add(9)
+  vm.breakpoints.insert(9)
   ignore(vm.mem_map.release(0x5000U, 8, 1)) // 任意释放改堆状态
   // 恢复
   vm.restore(snap)
@@ -159,12 +159,12 @@ test "trap_code_snapshot_roundtrip_and_reset" {
 /// P1；快照采于 paused=true 时还会反向引入假暂停）。
 test "restore_preserves_session_breakpoints_and_paused_b7" {
   let vm = VitroVM::new()
-  vm.breakpoints.add(2)
-  vm.breakpoints.add(5)
+  vm.breakpoints.insert(2)
+  vm.breakpoints.insert(5)
   let snap = vm.snapshot()
   // churn：现役配置改变（重设断点 + 置暂停）
   vm.breakpoints.clear()
-  vm.breakpoints.add(9)
+  vm.breakpoints.insert(9)
   vm.paused = true
   vm.restore(snap)
   // 现役保留：断点 = {9}（非快照 {2,5}）、paused = true（非快照 false）
@@ -609,7 +609,7 @@ test "libc_step_event_no_user_breakpoint_hit_issue168" {
   let _ = vm.setup_from_output(out, 0, [], [])
   vm.write_cstring(4104U, "ab")
   // 用户断点 91 行（与 strlen 内部 StepEvent 行号域 89~95 重叠）
-  ignore(vm.breakpoints.add(91))
+  ignore(vm.breakpoints.insert(91))
   let rc = vm.run()
   // 修后：不在用户真实断点行 → 完整跑完 rc=0 且零 trap、非 paused
   assert_eq(rc, 0)
@@ -754,7 +754,7 @@ test "rehost_step_semantics_gip_breakpoint_b3" {
   ) -> (Array[String], Int32, Int32, String, Array[(Int32, Int32)]) {
     let vm = VitroVM::new()
     let st = vm.setup_from_output(mk_out(), 0, [], [], wasm_rehost=flag_on)
-    vm.breakpoints.add(2) // 断点行 2（StepEvent(2) 命中位）
+    vm.breakpoints.insert(2) // 断点行 2（StepEvent(2) 命中位）
     let seq : Array[String] = []
     let gip_ip : Array[(Int32, Int32)] = [] // 每步 (snapshot.gip, vm.ip) 对
     let mut paused_gip = -1

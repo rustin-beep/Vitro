@@ -269,7 +269,7 @@ fn basename_of(path : String) -> String {
   let mut name = path
   for sep in ["/", "\\"] {
     match name.split(sep).last() {
-      Some(tail) if tail.length() > 0 => name = tail.to_string()
+      Some(tail) if tail.length() > 0 => name = tail.to_owned()
       _ => ()
     }
   }

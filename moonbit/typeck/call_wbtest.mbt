@@ -884,7 +884,7 @@ test "sscanf_variadic_tail_member_typed" {
       @ast.UnaryOp::Addr,
       @ast.Expr::Member(object, "cls", _, _, _),
       _,
-      _
+      _,
     ) else {
     fail("args[2] 非 &r.cls 形态")
   }
@@ -1006,7 +1006,7 @@ test "sscanf_nonliteral_fmt_tail_args_resolved" {
       @ast.UnaryOp::Addr,
       @ast.Expr::Member(object, "cls", _, _, _),
       _,
-      _
+      _,
     ) else {
     fail("args[2] 非 &r.cls 形态")
   }

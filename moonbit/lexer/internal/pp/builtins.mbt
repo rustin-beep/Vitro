@@ -175,7 +175,7 @@ fn macro_defs_equivalent(a : @token.MacroDef, b : @token.MacroDef) -> Bool {
   }
   match (a, b) {
     (Object(body~), Object(body=body2)) => bodies_identical(body, body2)
-    (Function(params~, body~), Function(params=p2, body=body2)) =>
+    (Function(params~, body~, ..), Function(params=p2, body=body2, ..)) =>
       params == p2 && bodies_identical(body, body2)
     (Object(body~), Function(body=body2, ..))
     | (Function(body~, ..), Object(body=body2)) =>
@@ -227,7 +227,7 @@ fn display_name_of(path : String) -> String {
   let mut name = path
   for sep in ["/", "\\"] {
     match name.split(sep).last() {
-      Some(tail) if tail.length() > 0 => name = tail.to_string()
+      Some(tail) if tail.length() > 0 => name = tail.to_owned()
       _ => ()
     }
   }

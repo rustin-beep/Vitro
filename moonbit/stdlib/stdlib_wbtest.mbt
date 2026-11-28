@@ -17,7 +17,7 @@ test "stdlib_headers_catalog" {
     if dedup.contains(h) {
       fail("清单重复条目: " + h)
     }
-    dedup.add(h)
+    dedup.insert(h)
   }
   inspect(dedup.length(), content="14")
 }

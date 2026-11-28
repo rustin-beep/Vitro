@@ -243,7 +243,7 @@ test "exec_global_byte_ops_extents_and_bounds" {
 /// StepEvent：断点暂停（Paused）+ vis 事件行命中 + 环形上限。
 test "exec_step_event_breakpoint_and_vis" {
   let vm = VitroVM::new()
-  vm.breakpoints.add(5)
+  vm.breakpoints.insert(5)
   vm.set_vis_event_lines([(5, 2, "compare")])
   vm.load_program(code_of([instr(StepEvent, 3), instr(StepEvent, 5)]))
   let r1 = vm.step()

@@ -56,7 +56,7 @@ fn serve_texts_install_frame(id : Json, params : Json) -> (String, Bool) {
   }
   let assets_cleared : Array[String] = if rest.length() > 0 {
     @assets.install_texts(Json::object(rest).stringify()) catch {
-      SchemaFail(message~, ..) =>
+      SchemaFail(message~) =>
         return (
           serve_err(id, "texts", "装载失败：\{message}").stringify(),
           false,
@@ -68,7 +68,7 @@ fn serve_texts_install_frame(id : Json, params : Json) -> (String, Bool) {
   let catalog_cleared = match catalog_seg {
     Some(seg) =>
       @diag.install_catalog_texts(Json::object(seg).stringify()) catch {
-        SchemaFail(message~, ..) =>
+        SchemaFail(message~) =>
           return (
             serve_err(id, "texts", "装载失败：\{message}").stringify(),
             false,

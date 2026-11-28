@@ -517,7 +517,7 @@ pub fn VitroVM::clear_breakpoints(self : VitroVM) -> Unit {
 ///|
 /// 加断点行号（Rust vm.add_breakpoint；非正行号由调用方过滤——serve 层口径）。
 pub fn VitroVM::add_breakpoint(self : VitroVM, line : Int32) -> Unit {
-  self.breakpoints.add(line)
+  self.breakpoints.insert(line)
 }
 
 ///|

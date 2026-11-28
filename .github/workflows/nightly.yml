@@ -8,11 +8,19 @@
 # 主 CI 的 schedule 轮（fuzz 缓存强制重算 / clang golden 重算 / step_invariant
 # 全量档）仍在本文件之外的主 CI——与哨兵分属两 run，互不取消（见两文件
 # concurrency）。
+#
+# ── 每日警戒关停（2026-11-28 拍板）────────────────────────────────────────
+# 项目进入终结态后哨兵红无人修，每日警戒值归零：schedule 触发删除，改为
+# workflow_dispatch 手动逃生门（节拍跟随场景 = 上游 1.0 正式版落地等时点，
+# 手动 dispatch 一次即得哨兵结论）。三 job 的 `if` 条件同步改为
+# `== 'workflow_dispatch'`——判别力语义与原设计一致（未来若加回 push/PR
+# 触发，哨兵不混入常规轮）。job 步骤与脚本引用面未动（ci_checklist 对账
+# 不受影响）。恢复每日轮 = 回贴：
+#   schedule:
+#     - cron: '0 18 * * *'
 name: Nightly sentinels
 on:
-  schedule:
-    # 夜间（北京时间 02:00）——与主 CI schedule 轮同一 cron 源，语义不变
-    - cron: '0 18 * * *'
+  workflow_dispatch: null
 
 # schedule 轮保护语义照抄主 CI（cancel=false 的分流后缀形态）：夜间哨兵
 # 不被任何 run 取消；本文件无 push 触发，恒不取消他人。
@@ -26,12 +34,12 @@ jobs:
   # 三笔连红 4021 教训）；追新职能由本 job 独立承载：夜间裸 latest 跑核心面，
   # 红 = 上游新版有兼容面变化，走 vitro-toolchain-upgrade 流程（修警告 →
   # --update-baseline → bump .moonbit-version 推进主线）。刻意不设
-  # MOONBIT_INSTALL_VERSION = latest；仅 schedule 触发，无下游 needs——
+  # MOONBIT_INSTALL_VERSION = latest；仅 dispatch 触发，无下游 needs——
   # 红不阻塞任何主线 job。
   toolchain-latest-sentinel:
     name: Toolchain latest sentinel (nightly chase-new)
     runs-on: windows-latest
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@v4
       - name: Install MoonBit toolchain (latest — sentinel deliberately unpinned)
@@ -63,7 +71,7 @@ jobs:
   # stable 一发布即在架包被打死。本 job 把感知点前移到上游预发布期
   # （pre-release → stable 通常有数天至数周差）。红 = 上游预发布有兼容面
   # 变化，走 vitro-toolchain-upgrade 流程——信息轨语义与 stable 哨兵一致：
-  # 仅 schedule 触发、无下游 needs，红不阻塞任何主线 job。
+  # 仅 dispatch 触发、无下游 needs，红不阻塞任何主线 job。
   # 形态裁定（R5d 件①适配点）：①ubuntu 省额度（非门禁面，x/core 同款定位）；
   # ②步面 = check + test（不带 testcount——上游行为漂移零 rc 变化的感知通道
   # 是 stable 轨的分工，pre-release 轨要的是「最早的暴露点」）；③安装走
@@ -75,7 +83,7 @@ jobs:
   toolchain-prerelease-sentinel:
     name: Toolchain pre-release sentinel (nightly, ahead-of-stable)
     runs-on: ubuntu-latest
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@v4
       - name: Install MoonBit toolchain (pre-release — sentinel deliberately unpinned)
@@ -103,14 +111,14 @@ jobs:
   # 首采 2026-11-02 @ 5233ad65：18480/30648 = 60.3%，29 包；重锚须显式
   # --update-baseline）。按拍板**快照基线语义不设涨跌门**——B 轮修复进行中
   # 先建测量基线，门限留后续批；趋势表经 $GITHUB_STEP_SUMMARY 直达 run 页。
-  # 仍 observe-only：仅 schedule 触发、无下游 needs——红不阻塞任何主线 job
+  # 仍 observe-only：仅 dispatch 触发、无下游 needs——红不阻塞任何主线 job
   # （红面只剩 fail loud：采集失败/解析不到 Total/逐文件之和与 Total 不闭合
   # ——口径陷阱①的机判，防误用 summary 族聚合低估）。coverage 仍属实验特性
   # （MOON_COVE 双引擎并存），报告形态冻结在本 job 的产物上。
   coverage-sentinel:
     name: Coverage sentinel (nightly, snapshot baseline + trend)
     runs-on: windows-latest
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@v4
       - name: Install MoonBit toolchain (pinned)

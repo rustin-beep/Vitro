@@ -236,7 +236,7 @@ fn VitroVM::call_user_function(
   }
   self.breakpoints.clear()
   for bp in saved_bps {
-    self.breakpoints.add(bp)
+    self.breakpoints.insert(bp)
   }
   result
 }

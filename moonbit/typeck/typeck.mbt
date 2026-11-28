@@ -1087,7 +1087,7 @@ fn TypeChecker::check_duplicate_member_names(
         E3080_StructDuplicateMember,
       )
     } else {
-      seen.add(f.name)
+      seen.insert(f.name)
     }
   }
 }

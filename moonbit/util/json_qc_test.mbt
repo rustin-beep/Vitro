@@ -233,7 +233,7 @@ impl @shrink.Shrink for QcBadNumber with fn shrink(_ : QcBadNumber) -> Iter[
   // 不收缩：朴素截短会跨合法性边界（"01" 截短得 "0" 即合法），保持
   // 「必非法」不变量需重跑变异算子——反例可复现性由固定 seed 承担
   // （同 seed 重跑必得同反例），收缩收益放弃、理由在此登记
-  Iter::new(() => None)
+  Iter::Iter(() => None)
 }
 
 ///|

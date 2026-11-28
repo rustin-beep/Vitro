@@ -105,7 +105,7 @@ test "p1_reset_clears_every_observation_field" {
     context: "c",
   })
   vm.set_vis_event_lines([(3, 1, "c")])
-  vm.breakpoints.add(5)
+  vm.breakpoints.insert(5)
   vm.current_line = 12
   vm.step_event_hit = true
   vm.paused = true

@@ -44,7 +44,7 @@ fn TypeChecker::visit_func_decl(
   }
   self.enter_scope()
   for p in node.params {
-    self.current_func_params.add(p.name)
+    self.current_func_params.insert(p.name)
     // M09-C2（#433 批 B9 三批，2026-11-12）：补 loc~——修前缺省落
     // SourceLoc(0,0)，`void f(int x){ int x=200; }` 的 E3001 报 0:0
     //（clang 给 1:21 精确位置）

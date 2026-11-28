@@ -56,7 +56,7 @@ fn jint(v : Json) -> Int32 {
   // 协议字段（line/column/return_value/steps_executed）恒整型——Double
   // 截断无损（域 < 2^31）；浮点形态按 0 兜底（协议破损，渲染层自然退化）
   match v {
-    Number(n) => n.to_int()
+    Number(n, ..) => n.to_int()
     _ => 0
   }
 }

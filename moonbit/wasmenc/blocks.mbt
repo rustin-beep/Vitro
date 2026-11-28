@@ -82,7 +82,7 @@ pub fn partition_blocks(
     if ip < 0 || ip >= n {
       return false
     }
-    leader.add(ip)
+    leader.insert(ip)
     true
   }
   if !add_leader(entry_ip) {
@@ -102,7 +102,7 @@ pub fn partition_blocks(
           return Err(BadTarget(operand, n))
         }
         if gip + 1 < n {
-          leader.add(gip + 1)
+          leader.insert(gip + 1)
         }
       }
       // Call 静态目标 = 函数头（已在 func_entry_ips leader 集内，此处
@@ -112,7 +112,7 @@ pub fn partition_blocks(
           return Err(BadTarget(operand, n))
         }
         if gip + 1 < n {
-          leader.add(gip + 1)
+          leader.insert(gip + 1)
         }
       }
       // CallVar 静态可解（operand = 函数下标——目标 ip 由调用方重定位
@@ -123,10 +123,10 @@ pub fn partition_blocks(
           return Err(BadTarget(operand, n))
         }
         if gip + 1 < n {
-          leader.add(gip + 1)
+          leader.insert(gip + 1)
         }
       }
-      Ret | RetVoid => if gip + 1 < n { leader.add(gip + 1) }
+      Ret | RetVoid => if gip + 1 < n { leader.insert(gip + 1) }
       // 首版禁译（运行期目标——meta 查表搬运不可静态展开）
       CallPtr => return Err(CallPtrUnsupported(gip))
       _ => ()

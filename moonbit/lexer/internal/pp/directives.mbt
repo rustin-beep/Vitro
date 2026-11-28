@@ -444,7 +444,7 @@ fn[P : @token.SourceProvider] Pp::handle_include(
       None => ()
     }
   }
-  self.processed.add(key)
+  self.processed.insert(key)
   // 内容读取（存根 or provider；缓存单源）
   let content : String = if use_stub {
     @host.stub_lookup(path).unwrap()

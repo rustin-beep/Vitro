@@ -7,7 +7,7 @@ test "libc_table_completeness_and_unique" {
   let seen : Set[String] = Set([])
   for sig in libc_table {
     assert_false(seen.contains(sig.name))
-    seen.add(sig.name)
+    seen.insert(sig.name)
   }
   assert_eq(seen.length(), 57)
 }

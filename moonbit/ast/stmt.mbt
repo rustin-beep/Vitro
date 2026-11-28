@@ -17,7 +17,7 @@ pub(all) enum Stmt {
     Array[VarDeclExtra],
     Bool,
     Bool,
-    @source.SourceLoc
+    @source.SourceLoc,
   ) // var_type, name, init, extra_vars, is_static, is_register
   Expr(Expr, @source.SourceLoc)
   If(Expr, Stmt, Stmt?, @source.SourceLoc) // cond, then, else

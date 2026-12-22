@@ -333,8 +333,8 @@ fn type_align_impl(
         return 1 // 自含 struct（T-P0-8 同源环）：兜底最小对齐防递归
       }
       let next_visiting = Set([])
-      visiting.each(k => next_visiting.add(k))
-      next_visiting.add(name)
+      visiting.each(k => next_visiting.insert(k))
+      next_visiting.insert(name)
       let fields = if ty.kind() is TK_Struct {
         struct_defs.get(name)
       } else {

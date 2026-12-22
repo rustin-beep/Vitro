@@ -311,7 +311,7 @@ pub fn verify_compile_output(
   }
   // ---- Call 值域集（func_index 值集；常规模式含 libc 预注册段）----
   let call_targets : Set[Int32] = Set([])
-  o.func_index.each((_, idx) => call_targets.add(idx))
+  o.func_index.each((_, idx) => call_targets.insert(idx))
   // ---- 函数段划分（func_table 键 → meta，按 ip 升序）----
   let metas : Array[(String, FuncMeta)] = []
   for name in sorted_keys(o.func_table) {

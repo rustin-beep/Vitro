@@ -122,7 +122,7 @@ fn overview_json(e : Entry, source : String) -> Json {
       let mut picked : Json? = None
       for fr in ranges {
         let name = jstr_or(jget(fr, "filename"), "main.c")
-        if main_file_pick(picked is Some, name) {
+        if main_file_pick(picked is Some(_), name) {
           picked = Some(fr)
         }
         let endl = jint_or(jget(fr, "end_line"), 0)

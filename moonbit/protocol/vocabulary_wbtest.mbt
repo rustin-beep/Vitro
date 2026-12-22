@@ -48,7 +48,7 @@ test "ids_are_unique" {
   let n = ids.length()
   let seen : Set[String] = Set([])
   for id in ids {
-    seen.add(id)
+    seen.insert(id)
   }
   assert_eq(seen.length(), n, msg="词汇表 id 重复")
 }

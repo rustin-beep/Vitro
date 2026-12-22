@@ -387,7 +387,7 @@ test "issue213_syntax_error_does_not_mask_semantic" {
   // PR #350 审阅 P2-2（2026-10-28）：锚加强——只 contains 挡得住「完全
   // 早退」，挡不住「多报 1000 条」（E3001 line=0 级噪音潮）。error 级
   // 条数上限 2（E2005×1 + E3023×1——本样本恰两条；涨面须显式重估）
-  let e_count = resp.split("\"severity\":\"error\"").length() - 1
+  let e_count = resp.split("\"severity\":\"error\"").count() - 1
   assert_true(
     e_count <= 2,
     msg="error 级 ≤2 条（实得 \{e_count}——恢复噪音潮须重估锚）",

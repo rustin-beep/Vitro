@@ -93,7 +93,7 @@ pub extend WValKind with Eq::{not_equal, equal}
 /// 静态调用点的目标信息编译期全知）。
 pub(all) struct CallSiteMeta {
   /// 目标函数入口 ip（重定位后）
-  pub target_ip : Int32
+  target_ip : Int32
   /// 参数 word 数（param_sizes 总和 + 变参——VM do_call 搬运量同源）
   arg_words : Int32
   /// 目标帧字节数（FuncMeta.local_count——字节口径）
@@ -118,27 +118,27 @@ pub(all) struct CallSiteMeta {
 pub(all) struct DispatchInput {
   /// 全程序组序列 op（gip = 下标；重定位后——libc+用户拼接形态由消费
   /// 方〔4b〕供给，本组装器只认 ip 域自洽）
-  pub ops : Array[@opcode.OpCode]
+  ops : Array[@opcode.OpCode]
   /// 重定位后 operand（Jump/Call 目标 = 绝对 ip；CallVar 已重写为目标 ip）
-  pub operands : Array[Int32]
+  operands : Array[Int32]
   /// 函数头 ip 集
-  pub func_entry_ips : Array[Int32]
+  func_entry_ips : Array[Int32]
   /// 程序入口 ip
-  pub entry_ip : Int32
+  entry_ip : Int32
   /// 静态调用点元数据（gip → meta；Call/CallVar 必有、其余不查）
-  pub call_sites : Map[Int32, CallSiteMeta]
+  call_sites : Map[Int32, CallSiteMeta]
   /// Ret 组的返回值类型（gip → kind；批 4b-4 宽返回通道——Ret 组按
   /// 所属函数的返回类型分派 G_RV〔i32〕/G_RV_W〔i64/f64 过桥〕；缺省
   /// 〔表无此 gip〕= VkWordI32 主通道）
   ret_kinds : Map[Int32, WValKind]
   /// 初始 mem_stack_top（= STACK_START；宿主装载语义同 VM setup）
-  pub stack_start : Int32
+  stack_start : Int32
   /// 调用深度上限（VM call_depth_limit 同源——教学 trap 语义）
-  pub call_depth_limit : Int32
+  call_depth_limit : Int32
   /// 步数预算（块尾安全点——超限 return -1）
-  pub max_steps : Int32
+  max_steps : Int32
   /// A/B 类组发射上下文（常量池/符号尺寸等——build_group_table 同源）
-  pub ctx : EmitCtx
+  ctx : EmitCtx
 }
 
 ///|

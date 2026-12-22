@@ -155,7 +155,7 @@ pub(all) enum Expr {
     Stmt,
     UInt32,
     @source.SourceLoc,
-    Type
+    Type,
   ) // capture, params, body, unique_id
   Move(Expr, @source.SourceLoc, Type)
 }

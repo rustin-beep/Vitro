@@ -746,15 +746,15 @@ fn Parser::parse_template_decl(
     }
     self.restore(checkpoint) // 回退到 class/struct 关键字
     if class_name != "" {
-      self.template_names.add(class_name)
+      self.template_names.insert(class_name)
     }
     let class_decl = if is_struct {
       let cd = self.parse_class_decl_inner(true, depth)
-      self.template_names.add(cd.name)
+      self.template_names.insert(cd.name)
       cd
     } else {
       let cd = self.parse_class_decl(depth)
-      self.template_names.add(cd.name)
+      self.template_names.insert(cd.name)
       cd
     }
     @ast.Templateable::TClass(class_decl)
@@ -1473,6 +1473,6 @@ fn Parser::check_enum_tag_dup(
       code: @diag.ErrorCode::E3002_StructRedeclared.code(),
     })
   } else {
-    self.enum_tags.add(enum_name)
+    self.enum_tags.insert(enum_name)
   }
 }

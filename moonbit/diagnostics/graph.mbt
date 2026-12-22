@@ -66,7 +66,7 @@ pub fn activate_from_ast(features : Array[String]) -> Array[ActivatedConcept] {
     }
     for cid in matched {
       if !activated.contains(cid) {
-        activated.add(cid)
+        activated.insert(cid)
         match nmap.get(cid) {
           Some(node) =>
             result.push(ActivatedConcept::{
@@ -103,7 +103,7 @@ fn prereq_dfs(
   if visited.contains(id) {
     return
   }
-  visited.add(id)
+  visited.insert(id)
   for edge in concept_edges() {
     if edge.to_id == id &&
       (edge.relation == "Prerequisite" || edge.relation == "LeadsTo") {

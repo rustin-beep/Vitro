@@ -177,7 +177,7 @@ pub fn build_dispatch_input(
   for ins in output.code {
     if ins.op is Call || ins.op is CallVar {
       if !live_funcs.contains(ins.operand) {
-        live_funcs.add(ins.operand)
+        live_funcs.insert(ins.operand)
         work.push(ins.operand)
       }
     }
@@ -194,7 +194,7 @@ pub fn build_dispatch_input(
           let ins = libc.code[i]
           if ins.op is Call || ins.op is CallVar {
             if !live_funcs.contains(ins.operand) {
-              live_funcs.add(ins.operand)
+              live_funcs.insert(ins.operand)
               work.push(ins.operand)
             }
           }

@@ -247,6 +247,8 @@ jobs:
       # ~1m。cache key 含引擎双产物 hash + clang 版本 + 驱动源（复用 clang
       # golden 方案 A 的双闸形态）：第一道闸 = key 组件变化自动失效；第二道
       # 闸 = 夜间 schedule 轮 CF_JUDGE_REFRESH=1 全量重算覆写防缓存腐化。
+      # （schedule 轮已关停 2026-11-28，第二道闸降级为手动 dispatch refresh
+      # 逃生门；key 换血闸仍在，见 ci.yml on 注释。）
       # node 走 .node-version 单点（本 job 直跑 .mts type stripping 需
       # ≥22.18；预装 node 漂移既破坏 type stripping 又让 epoch 换血——单点后
       # 两者都稳）。

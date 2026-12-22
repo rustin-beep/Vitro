@@ -21,7 +21,7 @@ fn register_cpp_builtin_types(
   // 注意：vitro_string 本身是最终类名，不作为模板基名注册，
   // 避免与用户代码中的 typedef struct vitro_string { ... } 冲突。
   for name in ["vitro_vec", "vitro_list"] {
-    template_names.add(name)
+    template_names.insert(name)
     // 同时加入 typedef_names，使变量声明等类型上下文能识别该模板名
     typedef_names.set(name, @ast.Type::Class(name, false))
   }

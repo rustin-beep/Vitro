@@ -332,7 +332,7 @@ pub fn VitroVM::restore(self : VitroVM, snap : VMSnapshot) -> Unit {
   self.paused = keep_paused
   self.breakpoints.clear()
   for bp in keep_bps {
-    self.breakpoints.add(bp)
+    self.breakpoints.insert(bp)
   }
 }
 

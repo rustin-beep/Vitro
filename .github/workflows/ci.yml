@@ -14,10 +14,14 @@ on:
         required: false
         default: false
         type: boolean
-  schedule:
-    # 夜间全量重算（北京时间 02:00）：Clang Golden 缓存强制失效重算，防版本漂移
-    # （见 scripts/shadow_verify.go 文件头与 docs/current 工作记录）
-    - cron: '0 18 * * *'
+  # schedule 轮关停（2026-11-28 拍板）：项目进入终结态后每日全量重算
+  # （Clang Golden / fuzz 判定缓存 / step_invariant 全量档）红无人修，警戒值
+  # 归零。缓存腐化防线降级为手动逃生门：workflow_dispatch 的 refresh 输入
+  # （ci-diff.yml CF_JUDGE_REFRESH 同链）。恢复 = 回贴下面三行：
+  #   schedule:
+  #     - cron: '0 18 * * *'
+  # 各文件内 `github.event_name == 'schedule'` 条件表达式有意保留——死分支
+  # 无害，未来恢复 cron 时自动复活，勿清理。
 
 # 前端切割（2026-09-11）：CideFlutter / FRB / flutter-android-ios jobs 已随前端
 # 迁出（标签 before-frontend-split 保留完整历史）。本仓库现为纯后端仓，
